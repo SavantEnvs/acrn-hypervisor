@@ -1,0 +1,9 @@
+project: savantenvs/acrn-hypervisor
+target: elf-loader
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/elf-loader/testsuite
+cmds:
+  - cmd: /mayhem/afl_elf_loader @@
+    afl: true
+    timeout: 5

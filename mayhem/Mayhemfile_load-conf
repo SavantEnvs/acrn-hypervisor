@@ -1,0 +1,9 @@
+project: savantenvs/acrn-hypervisor
+target: load-conf
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/load-conf/testsuite
+cmds:
+  - cmd: /mayhem/afl_load_conf @@
+    afl: true
+    timeout: 5

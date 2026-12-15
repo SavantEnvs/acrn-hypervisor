@@ -1,0 +1,9 @@
+project: savantenvs/acrn-hypervisor
+target: virtio-blk
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/virtio-blk/testsuite
+cmds:
+  - cmd: /mayhem/afl_virtio_blk @@
+    afl: true
+    timeout: 5

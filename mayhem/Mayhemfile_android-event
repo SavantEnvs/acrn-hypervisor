@@ -1,0 +1,9 @@
+project: savantenvs/acrn-hypervisor
+target: android-event
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/android-event/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_android_event
+    libfuzzer: true
+    timeout: 5
